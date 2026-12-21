@@ -1,106 +1,28 @@
 <!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Magia di Natale · Albero Galattico</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#020611"><title>Magia di Natale · Albero Galattico</title>
 <style>
-:root{--gold:#ffe4a0;--ice:#b8e9ff;--glass:rgba(7,12,32,.58)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020611;color:#fff;font-family:Georgia,"Times New Roman",serif}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
-.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,15,.55) 100%)}
-header{position:fixed;top:24px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 0 18px #f8d98b,0 2px 10px #000}
-h1{font-weight:400;letter-spacing:.16em;font-size:clamp(22px,4vw,42px);margin:0;color:#fff4d8}
-header p{font:12px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b8d9ff;margin:9px 0}
-.panel{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;width:min(94vw,850px);padding:12px 14px;border:1px solid rgba(255,225,164,.22);border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 8px 35px #0008}
-button{border:1px solid rgba(255,224,160,.45);border-radius:30px;background:linear-gradient(135deg,rgba(255,221,153,.18),rgba(94,149,207,.15));color:#fff3d4;padding:10px 15px;font:12px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:.2s}
-button:hover{background:rgba(255,220,150,.3);transform:translateY(-1px)}
-button.primary{background:linear-gradient(135deg,#a77b32,#e5c27b);color:#171020;border:0;font-weight:bold}
-#volume{width:90px;accent-color:#e6c77e}
-#hint{position:fixed;left:50%;top:112px;transform:translateX(-50%);font:12px Arial,sans-serif;color:#d8eaff;letter-spacing:.08em;text-align:center;text-shadow:0 1px 8px #000;white-space:nowrap;max-width:92vw}
-#blessing{position:fixed;top:23%;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;color:#ffedc5;font-size:clamp(17px,2.4vw,26px);text-shadow:0 0 18px #f3cb77;opacity:.92}
-#blessing small{display:block;font:10px Arial,sans-serif;letter-spacing:.3em;margin-top:10px;color:#c5ddff}
-@media(max-width:600px){header{top:18px}#hint{top:95px;font-size:10px}.panel{bottom:12px;padding:10px;gap:7px}.panel button{padding:9px 11px;font-size:11px}#blessing{top:20%}}
-</style>
-</head>
-<body>
-<canvas id="scene"></canvas><div class="vignette"></div>
-<header><h1>MAGIA DI NATALE</h1><p>Una galassia di luce per le feste</p></header>
-<div id="hint">Trascina per ruotare · Scorri per avvicinarti · Tocca per liberare le stelle</div>
-<div id="blessing">Che la luce del Natale illumini i tuoi giorni.<small>BUONE FESTE</small></div>
-<div class="panel">
-<button class="primary" id="start">✦ Accendi la magia</button>
-<button id="tree">Albero</button><button id="galaxy">Galassia</button>
-<button id="snow">Neve: sì</button><button id="music">♫ Attiva musica</button>
-<button id="full">Schermo intero</button>
-<label style="font:11px Arial;color:#e8d9b8">Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".35"></label>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020611;color:#fff;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}.shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 25%,#02061155 75%,#020611 115%)}header{position:fixed;top:20px;left:0;right:0;text-align:center;text-shadow:0 0 18px #f8d98b,0 2px 10px #000;pointer-events:none}h1{font-weight:400;letter-spacing:.15em;font-size:clamp(22px,4vw,42px);margin:0;color:#fff4d8}header p{font:11px Arial,sans-serif;letter-spacing:.27em;text-transform:uppercase;color:#b8d9ff;margin:8px 0}#hint{position:fixed;top:95px;left:50%;transform:translateX(-50%);width:94%;text-align:center;font:11px Arial;color:#d8eaff;letter-spacing:.06em;text-shadow:0 1px 8px #000}#wish{position:fixed;top:22%;left:50%;transform:translateX(-50%);width:90%;text-align:center;color:#ffedc5;font-size:clamp(17px,2.4vw,26px);text-shadow:0 0 18px #f3cb77;pointer-events:none}#wish small{display:block;font:10px Arial;letter-spacing:.3em;margin-top:10px;color:#c5ddff}.panel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(94vw,850px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid #ffe1a444;border-radius:18px;background:#070c20b8;backdrop-filter:blur(12px);box-shadow:0 8px 35px #0008}button{border:1px solid #ffe0a066;border-radius:30px;background:linear-gradient(135deg,#ffdd9922,#5e95cf22);color:#fff3d4;padding:10px 13px;font:12px Arial;cursor:pointer}button.primary{background:linear-gradient(135deg,#a77b32,#e5c27b);color:#171020;border:0;font-weight:bold}#volume{width:85px;accent-color:#e6c77e}@media(max-width:600px){header{top:17px}#hint{top:88px;font-size:10px}.panel{bottom:10px;padding:9px;gap:6px}.panel button{padding:9px 10px;font-size:11px}#wish{top:20%}}
+</style></head><body><canvas id="scene"></canvas><div class="shade"></div><header><h1>MAGIA DI NATALE</h1><p>Una galassia di luce per le feste</p></header><div id="hint">Trascina per ruotare · Scorri per avvicinarti · Tocca per liberare le stelle</div><div id="wish">Che la luce del Natale illumini i tuoi giorni.<small>BUONE FESTE</small></div><div class="panel"><button class="primary" id="start">✦ Accendi la magia</button><button id="tree">Albero</button><button id="galaxy">Galassia</button><button id="snow">Neve: sì</button><button id="music">♫ Attiva musica</button><button id="full">Schermo intero</button><label style="font:11px Arial;color:#e8d9b8">Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".35"></label></div>
 <script>
-(()=>{
-const canvas=document.querySelector('#scene');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-renderer.setClearColor(0x020611,1);
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x020611,.025);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,120);camera.position.set(0,2.3,17);
-scene.add(new THREE.AmbientLight(0x8aa9dc,.7));
-const key=new THREE.PointLight(0xffd68a,3,35);key.position.set(0,7,5);scene.add(key);
-const group=new THREE.Group();scene.add(group);
-const N=26000, positions=new Float32Array(N*3), colors=new Float32Array(N*3), sizes=new Float32Array(N);
-const gold=new THREE.Color(), c=new THREE.Color();
-for(let i=0;i<N;i++){
- let u=Math.random(), y=u*9.2-4.6, radius=(1-u)*3.25;
- let a=Math.random()*Math.PI*2;
- let r=radius*(.68+Math.random()*.32);
- positions[i*3]=Math.cos(a)*r;positions[i*3+1]=y;positions[i*3+2]=Math.sin(a)*r;
- let hue=Math.random()<.72?(.105+Math.random()*.035):(.52+Math.random()*.12);
- c.setHSL(hue,.78,.55+Math.random()*.28);colors.set([c.r,c.g,c.b],i*3);sizes[i]=Math.random()*.9+.25;
-}
-const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));geo.setAttribute('color',new THREE.BufferAttribute(colors,3));geo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
-const mat=new THREE.PointsMaterial({size:.055,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false});
-const tree=new THREE.Points(geo,mat);group.add(tree);
-const extras=new THREE.Group();group.add(extras);
-function sphere(x,y,z,r,color){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.95}));m.position.set(x,y,z);extras.add(m)}
-// Spirale luminosa
-const curvePts=[];for(let i=0;i<1800;i++){let t=i/1799,y=t*9-4.5,a=t*Math.PI*13,r=(1-t)*3.35+.08;curvePts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r))}
-const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curvePts),new THREE.LineBasicMaterial({color:0xffd77d,transparent:true,opacity:.7}));extras.add(line);
-// Decorazioni sferiche
-for(let i=0;i<85;i++){let t=.08+Math.random()*.85,a=Math.random()*Math.PI*2,r=(1-t)*3.25;let palette=[0xffd36b,0xc5eaff,0xe8f2ff,0xd78b42];sphere(Math.cos(a)*r,t*9-4.5,Math.sin(a)*r,.035+Math.random()*.045,palette[i%palette.length])}
-// Stella in cima
-const star=new THREE.Group();star.position.y=4.9;extras.add(star);
-const starMesh=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshBasicMaterial({color:0xffedb0}));star.add(starMesh);
-const glow=new THREE.PointLight(0xffd77d,4,12);star.add(glow);
-// Stelle lontane
-const SN=3200,sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*70;sp[i*3+1]=(Math.random()-.5)*40;sp[i*3+2]=-8-Math.random()*35}
-const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xb8d9ff,size:.035,transparent:true,opacity:.8})));
-let snowOn=true,snowPts;const sn=1800,snowPos=new Float32Array(sn*3),snowVel=[];
-for(let i=0;i<sn;i++){snowPos[i*3]=(Math.random()-.5)*24;snowPos[i*3+1]=Math.random()*22-10;snowPos[i*3+2]=(Math.random()-.5)*16;snowVel.push(.012+Math.random()*.025)}
-const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(snowPos,3));snowPts=new THREE.Points(ng,new THREE.PointsMaterial({color:0xe5f4ff,size:.045,transparent:true,opacity:.8}));scene.add(snowPts);
-let mode='tree',rot=0,drag=false,lastX=0,lastY=0,targetX=0,targetY=0,zoom=17;
-function scatter(){const p=geo.attributes.position;for(let i=0;i<N;i++){let x=p.array[i*3],y=p.array[i*3+1],z=p.array[i*3+2];if(mode==='galaxy'){let a=Math.atan2(z,x)+Math.PI*.5,r=2.2+Math.random()*5.4;p.array[i*3]=Math.cos(a)*r;p.array[i*3+1]=(Math.random()-.5)*5;p.array[i*3+2]=Math.sin(a)*r}else{let u=Math.random(),a=Math.random()*Math.PI*2,r=(1-u)*3.25*(.7+Math.random()*.3);p.array[i*3]=Math.cos(a)*r;p.array[i*3+1]=u*9.2-4.6;p.array[i*3+2]=Math.sin(a)*r}}p.needsUpdate=true;mode=mode==='tree'?'galaxy':'tree'}
-function setMode(m){mode=m;const p=geo.attributes.position;for(let i=0;i<N;i++){let u=Math.random(),a=Math.random()*Math.PI*2,r;if(m==='tree'){r=(1-u)*3.25*(.65+Math.random()*.35);p.array[i*3]=Math.cos(a)*r;p.array[i*3+1]=u*9.2-4.6;p.array[i*3+2]=Math.sin(a)*r}else{a=u*Math.PI*5+Math.random()*.5;r=1.5+Math.random()*4.7;p.array[i*3]=Math.cos(a)*r;p.array[i*3+1]=(Math.random()-.5)*4;p.array[i*3+2]=Math.sin(a)*r}}p.needsUpdate=true}
-document.querySelector('#tree').onclick=()=>setMode('tree');document.querySelector('#galaxy').onclick=()=>setMode('galaxy');document.querySelector('#start').onclick=()=>{setMode('tree');document.querySelector('#blessing').style.opacity=1;};
-document.querySelector('#snow').onclick=e=>{snowOn=!snowOn;snowPts.visible=snowOn;e.target.textContent='Neve: '+(snowOn?'sì':'no')};
-canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.003;lastX=e.clientX;lastY=e.clientY});
-canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-canvas.addEventListener('click',()=>{if(!drag){const old=mat.size;mat.size=.11;setTimeout(()=>mat.size=old,180)}});
-canvas.addEventListener('wheel',e=>{zoom=Math.max(9,Math.min(27,zoom+e.deltaY*.012));},{passive:true});
-document.querySelector('#full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
-let audioCtx=null,musicOn=false,master=null,musicTimer=null,step=0;
-const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,523.25,392,493.88,523.25,0];
-function playNote(freq,time,dur){if(!audioCtx||!freq)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();o.type='sine';o.frequency.value=freq;f.type='lowpass';f.frequency.value=2400;g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(.12,time+.035);g.gain.exponentialRampToValueAtTime(.0001,time+dur);o.connect(f);f.connect(g);g.connect(master);o.start(time);o.stop(time+dur+.03);
-const bell=audioCtx.createOscillator(),bg=audioCtx.createGain();bell.type='triangle';bell.frequency.value=freq*2.01;bg.gain.setValueAtTime(.0001,time);bg.gain.exponentialRampToValueAtTime(.035,time+.01);bg.gain.exponentialRampToValueAtTime(.0001,time+1.1);bell.connect(bg);bg.connect(master);bell.start(time);bell.stop(time+1.15)}
-function scheduleMusic(){if(!musicOn)return;let now=audioCtx.currentTime;for(let i=0;i<notes.length;i++)playNote(notes[(step+i)%notes.length],now+i*.42,.65);step=(step+notes.length)%notes.length;musicTimer=setTimeout(scheduleMusic,notes.length*420)}
-async function toggleMusic(){if(!musicOn){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=audioCtx.createGain();master.gain.value=+document.querySelector('#volume').value;master.connect(audioCtx.destination);musicOn=true;document.querySelector('#music').textContent='♫ Pausa musica';scheduleMusic()}else{musicOn=false;clearTimeout(musicTimer);document.querySelector('#music').textContent='♫ Attiva musica'}}
-document.querySelector('#music').onclick=toggleMusic;document.querySelector('#volume').oninput=e=>{if(master)master.gain.value=+e.target.value};
-document.querySelector('#start').addEventListener('click',()=>{if(!musicOn)toggleMusic()});
-let t=0;function animate(){requestAnimationFrame(animate);t+=.01;group.rotation.y+=(targetY+ t*.025-group.rotation.y)*.025;group.rotation.x+=(targetX*.45-group.rotation.x)*.025;star.rotation.y+=.012;star.rotation.z+=.006;glow.intensity=3.5+Math.sin(t*2)*.8;line.material.opacity=.55+Math.sin(t*1.7)*.15;
-if(snowOn){let a=ng.attributes.position;for(let i=0;i<sn;i++){a.array[i*3+1]-=snowVel[i];a.array[i*3]+=(Math.sin(t+i)*.0018);if(a.array[i*3+1]<-11){a.array[i*3+1]=11;a.array[i*3]= (Math.random()-.5)*24}}a.needsUpdate=true}
-camera.position.z+=(zoom-camera.position.z)*.04;renderer.render(scene,camera)}
-animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
+(()=>{'use strict';const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');let W,H,DPR,mode='tree',snowOn=true,angle=0,zoom=1,drag=false,lastX=0,lastY=0,tilt=0,particles=[],flakes=[],stars=[],sparkles=[];const rnd=(a,b)=>a+Math.random()*(b-a);
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);makeScene()}function makeScene(){particles=[];flakes=[];stars=[];sparkles=[];for(let i=0;i<8500;i++){let t=Math.random(),a=Math.random()*Math.PI*2,r=(1-t)*Math.min(W,H)*.27*rnd(.72,1.08);particles.push({t,a,r,phase:rnd(0,6.28),s:rnd(.45,1.8),gold:Math.random()<.76})}for(let i=0;i<150;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:rnd(.3,1),p:rnd(0,6.28)});for(let i=0;i<170;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:rnd(.7,2.2),v:rnd(.35,1.5),d:rnd(-.35,.35)});}
+function project(p,time){let cx=W/2,cy=H*.53,treeH=Math.min(H*.59,Math.min(W,H)*.78),u=p.t;let a=p.a+angle,rad=p.r*zoom;let x=Math.cos(a)*rad,z=Math.sin(a)*rad;let y=(u-.5)*treeH;let ca=Math.cos(tilt),sa=Math.sin(tilt),yy=y*ca-z*sa,zz=y*sa+z*ca;let perspective=1+zz/(treeH*2.7);return{x:cx+x*perspective,y:cy-yy*perspective,z:zz,scale:perspective}}
+function drawStar(x,y,r,rot,color){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.42:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=r*5;ctx.fill();ctx.restore()}
+function frame(ms){let time=ms*.001;ctx.clearRect(0,0,W,H);let bg=ctx.createRadialGradient(W/2,H*.48,5,W/2,H*.48,Math.max(W,H)*.75);bg.addColorStop(0,'#07152b');bg.addColorStop(.55,'#030a19');bg.addColorStop(1,'#01030b');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+for(const s of stars){let tw=.45+.55*Math.sin(time*1.7+s.p);ctx.fillStyle=`rgba(190,220,255,${.25+tw*.55})`;ctx.beginPath();ctx.arc(s.x,s.y,s.z*1.1,0,Math.PI*2);ctx.fill()}
+let cx=W/2,cy=H*.53,treeH=Math.min(H*.59,Math.min(W,H)*.78);ctx.save();ctx.globalCompositeOperation='lighter';
+if(mode==='tree'){// alone silhouette luminosa
+ctx.beginPath();ctx.moveTo(cx,cy-treeH*.56);ctx.lineTo(cx-treeH*.34,cy+treeH*.49);ctx.lineTo(cx+treeH*.34,cy+treeH*.49);ctx.closePath();ctx.fillStyle='#0a2440';ctx.globalAlpha=.22;ctx.fill();ctx.globalAlpha=1;
+for(const p of particles){let q=project(p,time);let pulse=.55+.45*Math.sin(time*2.1+p.phase);let col=p.gold?`rgba(255,${190+Math.floor(pulse*55)},${100+Math.floor(pulse*90)},${.25+pulse*.65})`:`rgba(130,205,255,${.2+pulse*.7})`;ctx.fillStyle=col;ctx.shadowColor=p.gold?'#ffcb69':'#8bdcff';ctx.shadowBlur=3+p.s*3;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(.45,p.s*q.scale),0,Math.PI*2);ctx.fill()}
+// ghirlanda a spirale
+ctx.shadowBlur=10;ctx.strokeStyle='rgba(255,220,145,.65)';ctx.lineWidth=1.1;ctx.beginPath();for(let i=0;i<=500;i++){let t=i/500,a=t*Math.PI*13+angle,r=(1-t)*treeH*.36,x=cx+Math.cos(a)*r,y=cy+treeH*.48-t*treeH*.96;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+for(let i=0;i<45;i++){let t=(i+.5)/45,a=t*Math.PI*13+angle,r=(1-t)*treeH*.36;let x=cx+Math.cos(a)*r,y=cy+treeH*.48-t*treeH*.96;ctx.fillStyle=i%3?'#ffe4a0':'#bdeaff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,2.2+Math.sin(time*3+i)*.7,0,7);ctx.fill()}
+drawStar(cx,cy-treeH*.57,Math.max(13,treeH*.045),time*.35,'#fff0b5');
+}else{for(const p of particles){let a=p.a+angle+p.t*5.2,r=treeH*(.12+p.t*.65);let x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.48+(p.t-.5)*treeH*.25;let pulse=.5+.5*Math.sin(time*2+p.phase);ctx.fillStyle=p.gold?`rgba(255,211,125,${.25+pulse*.65})`:`rgba(130,207,255,${.25+pulse*.65})`;ctx.shadowColor=p.gold?'#ffd27d':'#83dfff';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(x,y,p.s,0,7);ctx.fill()}drawStar(cx,cy-treeH*.48,16,time*.4,'#fff0b5')}
+ctx.restore();if(snowOn){ctx.save();ctx.fillStyle='#e6f4ff';for(const f of flakes){f.y+=f.v;f.x+=f.d+Math.sin(time+f.y*.01)*.25;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}ctx.globalAlpha=.35+f.r*.2;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}ctx.restore()}
+requestAnimationFrame(frame)}
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-lastX)*.006;tilt=Math.max(-.6,Math.min(.6,tilt+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('wheel',e=>{zoom=Math.max(.65,Math.min(1.7,zoom-e.deltaY*.001));},{passive:true});
+document.getElementById('tree').onclick=()=>mode='tree';document.getElementById('galaxy').onclick=()=>mode='galaxy';document.getElementById('snow').onclick=e=>{snowOn=!snowOn;e.currentTarget.textContent='Neve: '+(snowOn?'sì':'no')};document.getElementById('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+let ac=null,master=null,musicOn=false,timer=null,seq=0;const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,523.25,392,493.88,523.25,0];function note(f,t){if(!f||!ac)return;for(const [freq,type,vol,dur] of [[f,'sine',.10,.62],[f*2.01,'triangle',.026,1.0]]){let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}}function musicLoop(){if(!musicOn)return;let now=ac.currentTime;for(let i=0;i<melody.length;i++)note(melody[(seq+i)%melody.length],now+i*.43);seq=(seq+melody.length)%melody.length;timer=setTimeout(musicLoop,melody.length*430)}async function toggleMusic(){if(!musicOn){ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();master=ac.createGain();master.gain.value=+document.getElementById('volume').value;master.connect(ac.destination);musicOn=true;document.getElementById('music').textContent='♫ Pausa musica';musicLoop()}else{musicOn=false;clearTimeout(timer);document.getElementById('music').textContent='♫ Attiva musica'}}document.getElementById('music').onclick=toggleMusic;document.getElementById('volume').oninput=e=>{if(master)master.gain.value=+e.target.value};document.getElementById('start').onclick=()=>{mode='tree';zoom=1;if(!musicOn)toggleMusic()};addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 })();
-</script>
-</body></html>
+</script></body></html>
